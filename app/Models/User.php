@@ -45,4 +45,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Relasyon para sa Teacher: Ano ang mga courses na ginawa niya?
+    public function createdCourses()
+    {
+        return $this->hasMany(Course::class, 'user_id');
+    }
+
+    // Relasyon para sa Student: Ano ang mga courses na sinalihan niya?
+    public function enrolledCourses()
+    {
+        return $this->belongsToMany(Course::class, 'enrollments');
+    }
 }

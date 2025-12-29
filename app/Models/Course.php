@@ -6,5 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
-    //
-}
+    protected $fillable = ['title', 'description', 'user_id'];
+
+    public function lessons()
+    {
+        return $this->hasMany(Lesson::class);
+    }
+
+    public function students()
+    {
+        return $this->belongsToMany(User::class, 'enrollments');
+    }
+} 
