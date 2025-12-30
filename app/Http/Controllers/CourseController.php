@@ -48,6 +48,8 @@ class CourseController extends Controller
      */
     public function show(string $id)
     {
+        $course = \App\Models\Course::with('lessons')->findOrFail($id);
+        return view('lessons.index', compact('course'));
         //
     }
 
