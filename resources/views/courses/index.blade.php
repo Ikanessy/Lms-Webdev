@@ -26,11 +26,16 @@
             
             @foreach ($courses as $course)
                 <div class="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden flex flex-col h-full hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    
-                    <div class="h-32 bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center relative">
-                        <span class="text-white text-5xl font-black opacity-40 uppercase">{{ substr($course->title, 0, 1) }}</span>
-                        <div class="absolute top-2 right-2 bg-white/20 px-3 py-1 rounded-full text-xs text-white backdrop-blur-sm">Course</div>
-                    </div>
+                   <div class="h-32 bg-gray-200 flex items-center justify-center relative overflow-hidden group">
+@if($course->image)
+<img src="{{ asset('storage/' . $course->image) }}" alt="Course Image" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+@else
+<div class="w-full h-full bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center">
+<span class="text-white text-5xl font-black opacity-40 uppercase">{{ substr($course->title, 0, 1) }}</span>
+</div>
+@endif
+<div class="absolute top-2 right-2 bg-white/20 px-3 py-1 rounded-full text-xs text-white backdrop-blur-sm">Course</div>
+</div>
 
                     <div class="p-6 flex-grow">
                         <h2 class="text-xl font-bold text-gray-800 mb-2 leading-tight">{{ $course->title }}</h2>

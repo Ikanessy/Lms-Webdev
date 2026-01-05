@@ -13,10 +13,10 @@
         <div class="space-y-4">
             @forelse ($course->lessons as $lesson)
                 <div class="bg-white p-6 rounded-lg shadow border-l-4 border-blue-500">
-                    <h2 class="text-xl font-bold text-blue-600 hover:underline">
-    <a href="{{ route('lessons.show', $lesson->id) }}">
-        {{ $lesson->title }}
-    </a>
+               <h2 class="text-xl font-bold text-blue-600">
+<a href="{{ route('lessons.show', $lesson->id) }}" class="hover:underline">
+{{ $lesson->title }}
+</a>
 </h2>
                 </div>
             @empty
@@ -24,6 +24,5 @@
                 </div>
             @endforelse
         </div>
-    </div>
 </body>
 </html>

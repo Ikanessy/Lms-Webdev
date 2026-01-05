@@ -15,7 +15,11 @@
             <label class="block">Lesson Content (or Video Link):</label>
             <textarea name="content" class="border p-2 w-full" rows="5" required></textarea>
         </div>
-
+             <div class="mb-4">
+                <label class="block font-bold mb-2">YouTube Video URL</label>
+                    <input type="url" name="video_url" placeholder="https://www.youtube.com/watch?v=..." 
+           class="w-full border p-2 rounded focus:ring-2 focus:ring-green-500">
+</div>
         <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Save Lesson</button>
     </form>
 </body>

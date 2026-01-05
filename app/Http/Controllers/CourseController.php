@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
+use App\Models\Course;
 class CourseController extends Controller
 {
     /**
@@ -31,17 +31,22 @@ class CourseController extends Controller
 {
     $request->validate([
         'title' => 'required',
-        'description' => 'required',
+        'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
     ]);
 
-    // Mas safe na paraan ng pagtawag sa Model
-    $course = new \App\Models\Course();
+    $course = new Course();
     $course->title = $request->title;
     $course->description = $request->description;
-    $course->user_id = 1; // Siguraduhin na may user ID 1 sa database
-    $course->save();
+    $course->user_id = 1;
 
-    return redirect()->route('courses.index')->with('success', 'Course created successfully!');
+    if ($request->hasFile('image')) {
+        // I-save sa 'public/courses' folder
+        $path = $request->file('image')->store('courses', 'public');
+        $course->image = $path;
+    }
+
+    $course->save();
+    return redirect()->route('courses.index');
 }
     /**
      * Display the specified resource.
